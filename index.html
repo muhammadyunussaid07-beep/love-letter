@@ -11,15 +11,21 @@
             box-sizing: border-box;
         }
 
+        html, body {
+            width: 100vh;
+            height: 100vw;
+            overflow: hidden;
+        }
+
         body {
-            min-height: 100vh;
             display: flex;
             align-items: center;
             justify-content: center;
             background: linear-gradient(-45deg, #ff69b4, #ff1493, #ff69b4, #ffb6c1);
             background-size: 400% 400%;
             font-family: 'Arial', sans-serif;
-            padding: 20px;
+            transform: rotate(90deg) translateY(-100vh);
+            transform-origin: 0 0;
             animation: gradient 15s ease infinite;
         }
 
@@ -251,41 +257,6 @@
             }
             50% {
                 opacity: 1;
-            }
-        }
-
-        /* Responsive for smaller screens */
-        @media (max-width: 768px) {
-            .container {
-                padding: 30px 40px;
-            }
-
-            h1 {
-                font-size: 2.5em;
-            }
-
-            .name {
-                font-size: 2.2em;
-            }
-
-            .heart {
-                font-size: 4em;
-            }
-
-            .message {
-                font-size: 1.3em;
-            }
-
-            .thanks {
-                font-size: 1.1em;
-            }
-
-            .sorry {
-                font-size: 1.1em;
-            }
-
-            .special {
-                font-size: 1em;
             }
         }
     </style>
