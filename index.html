@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>For You 💕</title>
+    <title>For Faa 💕</title>
     <style>
         * {
             margin: 0;
@@ -16,7 +16,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            background: linear-gradient(-45deg, #ee7752, #e73c7e, #23a6d5, #23d5ab);
+            background: linear-gradient(-45deg, #ff69b4, #ff1493, #ff69b4, #ffb6c1);
             background-size: 400% 400%;
             font-family: 'Arial', sans-serif;
             padding: 20px;
@@ -36,26 +36,34 @@
         }
 
         .container {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(255, 255, 255, 0.98);
             border-radius: 20px;
             padding: 60px 40px;
             text-align: center;
-            max-width: 600px;
-            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+            max-width: 700px;
+            box-shadow: 0 20px 60px rgba(255, 20, 147, 0.3);
             animation: fadeIn 0.8s ease-in;
             backdrop-filter: blur(10px);
         }
 
         h1 {
             font-size: 3.5em;
-            background: linear-gradient(135deg, #ff6b9d 0%, #c44569 100%);
+            background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
-            margin-bottom: 30px;
+            margin-bottom: 15px;
             animation: slideDown 0.8s ease-out, float 3s ease-in-out infinite;
             font-weight: bold;
             letter-spacing: 2px;
+        }
+
+        .name {
+            font-size: 2.5em;
+            color: #ff1493;
+            margin-bottom: 30px;
+            animation: slideDown 0.8s ease-out 0.2s both;
+            font-weight: bold;
         }
 
         .heart {
@@ -89,12 +97,12 @@
             line-height: 1.8;
             animation: slideUp 0.8s ease-out 0.3s both, pulse 2s ease-in-out 0.3s infinite;
             font-weight: bold;
-            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            text-shadow: 2px 2px 4px rgba(255, 20, 147, 0.2);
         }
 
         .thanks {
             font-size: 1.5em;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #ff1493 0%, #ff69b4 100%);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
@@ -106,12 +114,23 @@
 
         .sorry {
             font-size: 1.5em;
-            color: #e74c3c;
+            color: #ff1493;
             margin: 40px 0;
             font-style: italic;
             animation: slideUp 0.8s ease-out 0.9s both, sway 3s ease-in-out 0.9s infinite;
             line-height: 1.8;
             font-weight: bold;
+        }
+
+        .special {
+            font-size: 1.3em;
+            color: #ff69b4;
+            margin: 30px 0;
+            padding: 20px;
+            background: rgba(255, 182, 193, 0.3);
+            border-radius: 10px;
+            animation: slideUp 0.8s ease-out 1.2s both, pulse 2.5s ease-in-out 1.2s infinite;
+            line-height: 1.8;
         }
 
         @keyframes fadeIn {
@@ -236,11 +255,17 @@
     <div class="floating-hearts" id="floatingHearts"></div>
 
     <div class="container">
-        <h1>I Love You Babyyy 💕</h1>
+        <h1>I Love You</h1>
+        <div class="name">Faa 💗</div>
         <div class="heart">❤️</div>
         
         <div class="message">
             You mean everything to me ✨
+        </div>
+
+        <div class="special">
+            You make me so happy everyday<br>
+            Thank you for being in my life
         </div>
 
         <div class="thanks">
@@ -251,7 +276,8 @@
         <div class="sorry">
             I'm sorry 💔<br>
             <span style="font-size: 0.9em;">For any mistakes I've made along the way<br>
-            I promise to be better for you</span>
+            I promise to be better for you<br>
+            You deserve the best</span>
         </div>
     </div>
 
