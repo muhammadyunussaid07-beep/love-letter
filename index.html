@@ -3,14 +3,78 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Our book</title>
+<title>For Faa 💕</title>
 <style>
+:root{--bg:#ffffff;--cover:#f8c8d8;--gold:#d9789c;--paper:#fff0f5;--ink:#33131f}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#ffffff;font-family:Georgia,serif;padding:16px}
-.book{width:min(360px,100%);min-height:500px;border-radius:6px 18px 18px 6px;padding:32px 28px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:0 16px 36px #b0587833}
-#cover{background:#f8c8d8;color:#7a2448;border-left:14px solid #eea5bf}
-#pages{display:none;background:#fff0f5;color:#4a2635;border-left:14px solid #f8c8d8}
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--bg);font-family:Georgia,serif;padding:16px}
+.book{width:min(360px,100%);min-height:500px;border-radius:6px 18px 18px 6px;padding:32px 28px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;box-shadow:0 20px 40px #b0587833}
+#cover{background:var(--cover);color:#7a2448;border-left:14px solid #eea5bf}
+#pages{display:none;background:var(--paper);color:var(--ink);border-left:14px solid var(--cover)}
+h1{margin:0 0 24px}h2{margin-top:0}
 p{line-height:1.7;white-space:pre-line}
-input,button{font:inherit;padding:10px 14px;border-radius:8px;border:2px solid #d9789c;margin:6px}
-input{width:180px;text-align:center}
-button{background:#d9789c;color:#33131f;cursor:pointer}
+input,button{font:inherit;padding:10px 14px;border-radius:8px;border:2px solid var(--gold);margin:6px}
+input{width:180px;text-align:center;letter-spacing:4px}
+button{background:var(--gold);color:var(--ink);cursor:pointer}
+button:disabled{opacity:.3}
+#msg{min-height:1.7em}
+.open{animation:open .7s ease}
+@keyframes open{from{transform:perspective(900px) rotateY(-80deg);transform-origin:left}to{transform:perspective(900px) rotateY(0);transform-origin:left}}
+</style>
+</head>
+<body>
+
+<form class="book" id="cover">
+  <h1>For Faa 💕</h1>
+  <div style="font-size:64px" aria-hidden="true">🔒</div>
+  <label for="code">Enter the secret code</label>
+  <input id="code" type="password" inputmode="numeric" autocomplete="off">
+  <button>Open the book</button>
+  <p id="msg" role="status"></p>
+</form>
+
+<div class="book" id="pages">
+  <h2 id="title"></h2>
+  <p id="text"></p>
+  <div>
+    <button id="prev">Back</button>
+    <button id="next">Next</button>
+  </div>
+</div>
+
+<script>
+// CHANGE THESE
+const CODE = "1234";
+const PAGES = [
+  ["Hi you", "I made this little book just for you.\nTurn the page."],
+  ["When we met", "Write how you met here."],
+  ["Things I love about you", "Your smile.\nYour laugh.\nThe way you care."],
+  ["Last page", "Thank you for being mine.\nI love you ❤️"]
+];
+
+const $ = id => document.getElementById(id);
+let n = 0;
+function show(){
+  $("title").textContent = PAGES[n][0];
+  $("text").textContent = PAGES[n][1];
+  $("prev").disabled = n === 0;
+  $("next").disabled = n === PAGES.length - 1;
+  const p = $("pages");
+  p.classList.remove("open"); void p.offsetWidth; p.classList.add("open");
+}
+$("cover").onsubmit = e => {
+  e.preventDefault();
+  if ($("code").value === CODE){
+    $("cover").style.display = "none";
+    $("pages").style.display = "flex";
+    show();
+  } else {
+    $("msg").textContent = "Wrong code, try again 💭";
+    $("code").value = "";
+  }
+};
+$("prev").onclick = () => { n--; show(); };
+$("next").onclick = () => { n++; show(); };
+</script>
+</body>
+</html>
